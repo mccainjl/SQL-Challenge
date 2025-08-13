@@ -14,11 +14,10 @@ CREATE TABLE "Departments" (
      )
 );
 
+
 CREATE TABLE "Dept_Employees" (
     "Emp_no" INTEGER   NOT NULL,
-    "Dept_no" VARCHAR   NOT NULL,
-    "First_Name" VARCHAR   NOT NULL,
-    "Last_Name" VARCHAR   NOT NULL
+    "Dept_no" VARCHAR   NOT NULL
 );
 
 CREATE TABLE "Employees" (
@@ -39,14 +38,18 @@ CREATE TABLE "Dept_Manager" (
     "Emp_no" INTEGER   NOT NULL
 );
 
+DROP TABLE IF EXISTS "Salaries";
 CREATE TABLE "Salaries" (
-    "Emp_no" INTEGER   NOT NULL,
+    "Emp_no" VARCHAR   NOT NULL,
     "salary" INT   NOT NULL
 );
 
 CREATE TABLE "Titles" (
     "Title_id" VARCHAR   NOT NULL,
-    "Title" VARCHAR   NOT NULL
+    "Title" VARCHAR   NOT NULL,
+    CONSTRAINT "pk_Titles" PRIMARY KEY (
+        "Title_id"
+     )
 );
 
 ALTER TABLE "Dept_Employees" ADD CONSTRAINT "fk_Dept_Employees_Emp_no" FOREIGN KEY("Emp_no")
@@ -54,6 +57,9 @@ REFERENCES "Employees" ("Emp_no");
 
 ALTER TABLE "Dept_Employees" ADD CONSTRAINT "fk_Dept_Employees_Dept_no" FOREIGN KEY("Dept_no")
 REFERENCES "Departments" ("Dept_no");
+
+ALTER TABLE "Employees" ADD CONSTRAINT "fk_Employees_Emp_title" FOREIGN KEY("Emp_title")
+REFERENCES "Titles" ("Title_id");
 
 ALTER TABLE "Dept_Manager" ADD CONSTRAINT "fk_Dept_Manager_Dept_no" FOREIGN KEY("Dept_no")
 REFERENCES "Departments" ("Dept_no");
@@ -63,7 +69,4 @@ REFERENCES "Employees" ("Emp_no");
 
 ALTER TABLE "Salaries" ADD CONSTRAINT "fk_Salaries_Emp_no" FOREIGN KEY("Emp_no")
 REFERENCES "Employees" ("Emp_no");
-
-ALTER TABLE "Titles" ADD CONSTRAINT "fk_Titles_Title_id" FOREIGN KEY("Title_id")
-REFERENCES "Employees" ("Emp_title");
 
